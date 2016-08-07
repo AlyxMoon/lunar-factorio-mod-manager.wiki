@@ -6,7 +6,11 @@ https://mods.factorio.com/api/mods
 **Known Filters:**  
 _q_  
 _tags_   
-_order_  
+_order_   
+* alpha (Alphetically)
+* update (Recently Updated)
+* top (Most Downloaded)
+
 _page_size_  
 _page_  
 
