@@ -41,3 +41,9 @@ So let's make the app well-thought out!
 Events will be planned out more thoroughly later. We've been using the ipc modules in a most unwieldy way
 
 ## User Stories
+- [ ] I should be able to view my installed mods  
+- [ ] I should be able to browse and download mods on the online portal  
+- [ ] I should get notified when one of my installed mods has an update available, and have the option of letting the app update them automatically  
+- [ ] I should be notified if a mod is missing a required dependency  
+- [ ] I should be able to download all dependencies for a mod  
+- [ ] I should be able to set which mods are enabled as a profile and easily swap between profiles
