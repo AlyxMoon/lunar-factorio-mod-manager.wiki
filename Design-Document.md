@@ -9,8 +9,9 @@ So let's make the app well-thought out!
 [Module - App Manager](#app-manager)  
 [Module - Profile Manager](#profile-manager)  
 [Module - Mod Manager](#mod-manager)  
+[Module - Logger](#logger)  
 [Custom Events](#custom-events)  
-[User Stories](#user-stories)
+[User Stories](#user-stories)  
 
 ## Directory Structure
 - app.js
@@ -82,6 +83,59 @@ Creates all of the configuration variables needed by the application. Attempts t
 #### Profile Manager:
 
 #### Mod Manager:
+
+#### Logger:
+Handles saving data to the log file.  
+
+Saves logs in the following format:  
+'${timestamp} | ${debugLevel} | ${message}'   
+If a data object is sent to the log function, each item is printed on an individual line after the initial line, in the format:  
+'${key/index} : ${value}'
+
+##### Variables:
+`logPath` Where to save log entries for the application.  
+`debugLevel` What debug level the application is set to, determines what logs get saved. Values are:
+- 0 - Debug, save everything
+- 1 - Informative, messages such as program flow and events
+- 2 - Warning, something went wrong but won't affect overall program flow
+- 3 - Error, something went wrong and could hamper application or affect data
+- 4 - Critical, something went really wrong and application can't continue
+
+##### Methods:
+`log(level, message [,data])`
+- `level` The debug level of the error message
+- `message` A string describing the log
+- `data` Optional, an object or array to list for the log entry
+
+Returns true or false based on success.
+
+`setLogPath(path)`
+- `path` The location that the logger will save the log file to.
+
+Returns true or false based on success.
+
+`getLogPath()`  
+
+Returns a string representing the path to log file.
+
+`setDebugLevel(level)`
+- `level` The debug level to be used by the logger.
+
+Returns true or false based on success.
+
+`getDebugLevel()`
+
+Returns the current debug level being logged.
+
+`getLogFile()`
+
+Returns a string containing the contents of the log file, or null on error.
+
+`clearLogFile()`
+
+Deletes everything in the log file, but doesn't delete the log file itself.
+
+Returns true or false based on success.
 
 ## Custom Events
 Events will be planned out more thoroughly later. We've been using the ipc modules in a most unwieldy way
