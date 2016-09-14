@@ -1,0 +1,43 @@
+This is the design document for the project. A reminder to myself, this isn't what the app _is_, it's what it _should be_.  
+I have very little design experience, so expect this to be rough and prone to changes. It will hopefully serve as an improvement over the haphazard and overeager programming mindset that has served as the basis of the application so far.  
+So let's make the app well-thought out!
+
+##### Table of Contents:
+[Directory Structure](#directory-structure)  
+[Module - App Manager](#app-manager)  
+[Module - Profile Manager](#profile-manager)  
+[Module - Mod Manager](#mod-manager)  
+[Custom Events](#custom-events)  
+[User Stories](#user-stories)
+
+## Directory Structure
+- app.js
+- package.json
+- README.md
+- view/
+  - js/
+  - css/
+  - fonts/
+  - img/
+  - html files
+- lib/
+  - AppManager.js
+  - ProfileManager.js
+  - ModManager.js
+  - helpers.js
+- data/
+  - lmm_config.json
+  - lmm_profiles.json
+  - lmm_log.txt
+
+## Modules
+#### App Manager:
+
+#### Profile Manager:
+
+#### Mod Manager:
+
+## Custom Events
+Events will be planned out more thoroughly later. We've been using the ipc modules in a most unwieldy way
+
+## User Stories
