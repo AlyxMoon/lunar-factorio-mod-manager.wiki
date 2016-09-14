@@ -4,7 +4,7 @@ So let's make the app well-thought out!
 
 ##### Table of Contents:
 [Directory Structure](#directory-structure)  
-[Required Node Modules](#node-modules)  
+[Node Modules](#node-modules)  
 [Module - App Manager](#app-manager)  
 [Module - Profile Manager](#profile-manager)  
 [Module - Mod Manager](#mod-manager)  
@@ -35,7 +35,7 @@ So let's make the app well-thought out!
 ## Modules
 #### Node Modules:
 `jszip:` Required, used to parse zip files mods are packaged in.  
-`request`: Required, used to communicated with Factorio's mod portal API.  
+`request`: Required, used to communicate with Factorio's mod portal API.  
 `moment`: Perhaps not required, used for easier date and time handling.  
 
 #### App Manager:
