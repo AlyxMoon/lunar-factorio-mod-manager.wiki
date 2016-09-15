@@ -1,6 +1,4 @@
-This is the design document for the project. A reminder to myself, this isn't what the app _is_, it's what it _should be_.  
-I have very little design experience, so expect this to be rough and prone to changes. It will hopefully serve as an improvement over the haphazard and overeager programming mindset that has served as the basis of the application so far.  
-So let's make the app well-thought out!
+The planned design for the project, containing a detailed description of all planned features, how those features will be implemented, and documentation of all the code.
 
 ##### Table of Contents:
 [Directory Structure](#directory-structure)  
@@ -27,6 +25,7 @@ So let's make the app well-thought out!
   - AppManager.js
   - ProfileManager.js
   - ModManager.js
+  - Logger.js
   - helpers.js
 - data/
   - lmm_config.json
@@ -70,7 +69,7 @@ Loads the configuration file and returns the resulting config object, or null if
 - `configPath` Path to save application config.json file
 - `config` Application config object
 
-Saves application configuration, returns true or false on success
+Saves application configuration, returns true or false on success.
 
 `buildAppConfig(appDataPath, electronDialog, screenWidth, screenHeight)`
 - `appDataPath` Location of user's application data directory
@@ -79,6 +78,26 @@ Saves application configuration, returns true or false on success
 - `screenHeight` Screen height of user's monitor
 
 Creates all of the configuration variables needed by the application. Attempts to automatically find necessary file paths, but uses electron dialog to get the paths from user if it can't find them.
+
+`loadPackageFile(packagePath)`
+- `packagePath` Path to the application's package.json file
+
+Loads the application's package.json file.
+
+Returns an object containing the parsed JSON, or null if error.
+
+`fetchLatestRelease()`
+
+Loads the latest release off of the Github repository.
+
+Returns an object containing the parsed JSON of the release info, or null if error.
+
+`startGame(gameExePath)`
+- `gameExePath` Full path to the game's exe file
+
+Spawns a process (not tied to the application) that runs the provided executable file.
+
+Returns true or false based on success.
 
 #### Profile Manager:
 
