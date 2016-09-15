@@ -20,7 +20,13 @@ The planned design for the project, containing a detailed description of all pla
   - css/
   - fonts/
   - img/
-  - html files
+  - page_about.html
+  - page_config.html
+  - page_installedMods.html
+  - page_onlineMods.html
+  - page_profiles.html
+  - page_saves.html
+  - page_servers.html
 - lib/
   - AppManager.js
   - ProfileManager.js
@@ -99,7 +105,77 @@ Spawns a process (not tied to the application) that runs the provided executable
 
 Returns true or false based on success.
 
+`createWindow(config, screenWidth, screenHeight)`
+- `config` The application's config data object  
+- `screenWidth` Width of the user's screen  
+- `screenHeight` Height of the user's screen  
+
+Creates an Electron browser window based on the given configuration.
+
+Returns a window object on success, or null on failure.
+
 #### Profile Manager:
+Responsible for managing the mod profiles.
+
+##### Variables:
+`profilePath` Full path to the json file where profile data is stored  
+`modNames` A list of mod names currently installed. Used internally when handling profiles  
+`profiles` Array containing the profiles  
+`activeProfile` Single object that is the active profile  
+
+##### Methods:
+`createProfile([name])`
+- `name` Name to set for the active profile
+
+Creates a new profile and adds it to the `profiles` variable. If name is given, sets the new profile with that name, otherwise assigns the name to some variation of 'New Profile x'
+If the profile created is the only profile, sets it to active.
+
+Returns the new profile object on success, or null on error.
+
+`deleteProfile(name)`
+- `name` Name of profile to be deleted
+
+Attempts to delete the profile with the provided name.
+If there are no profiles left after deleting, will call createProfile.
+
+Returns true or false on success.
+
+`setProfileActive(name)`
+- `name` Name of the profile to be set active
+
+Attempts to set the profile with the given name to active. Makes sure all other profiles are not active.
+
+Returns true or false on success.
+
+`renameProfile(name, newName)`
+- `name` Name of the profile to rename
+- `newName` Name to change to
+
+Renames the profile with the given name to the new name. Will not change the name if the new name is already taken.
+
+Returns true or false on success.
+
+`moveProfile(name, direction)`
+- `name` Name of profile to be moved
+- `direction` Direction to move the profile, a string either 'up' or 'down'
+
+Changes the index of the profile with the given name in the profiles array, either up or down.
+
+Returns true or false on success.
+
+`toggleModInProfile(profileName, modName)`
+- `profileName` Profile to toggle the mod in
+- `modName` Name of the mod to toggle
+
+Sets the mod in the given profile to be activated or deactivated, depending on its current status.
+
+Returns true or false on success.
+
+`updateProfiles()`
+
+Checks through all the profiles, using the internal variable `modNames`. Removes mods from the profiles that are no longer in modNames, or adds mods to the profiles that weren't there (setting them deactivated).
+
+Returns true or false on error.
 
 #### Mod Manager:
 
