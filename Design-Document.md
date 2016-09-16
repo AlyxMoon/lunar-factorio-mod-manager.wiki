@@ -1,6 +1,7 @@
 The planned design for the project, containing a detailed description of all planned features, how those features will be implemented, and documentation of all the code.
 
 ##### Table of Contents:
+[General Plan](#general-plan)
 [Directory Structure](#directory-structure)  
 [Configuration Data](#configuration-data)  
 [Node Modules](#node-modules)  
@@ -11,32 +12,65 @@ The planned design for the project, containing a detailed description of all pla
 [Custom Events](#custom-events)  
 [User Stories](#user-stories)  
 
+## General Plan
+This is very mod-centric, so most functionality is defined by how they handle mods.  
+Mods will be saved in the application's data folder, and on app close will move any mods currently activated to the Factorio mod directory folder. This will allow for multiple mod versions, or give users the ability to make their own edits to mods without getting overwritten if they download new versions.  
+There is also the possibility for managing other files as well, such as being able to edit or swap the Factorio config, the same as mods.
+
+The application will be a single window with multiple pages. The primary page will be the profiles page, where users can manage the profiles they have created. These profiles will save the following information:
+1. Which mods are enabled (intended for users/modders)
+2. Which version of installed mods to use (intended for users/modders)
+2. A copy of Factorio's configuration (intended for modders)
+
+The second page will show the installed mods. Users can see a list of mods as well as which mod versions are installed (the app will save installed mods elsewhere and put them into the mod directory when activated, allowing for multiple versions). Users will also be able to view the mod info.json file, and edit some files (at the moment, just config.json should suffice).  
+Mod dependencies will also be listed, and the user will be indicated if they are missing any, and have a quick button to download them.  
+If a mod has updates, that will also be indicated and a quick link provided.
+
+The third page will show the Factorio save files. Users will be shown which mods are listed on that save, and given the option to create a profile with the mods listed.
+
+The fourth page will show all mods on the online mod portal. Users can see which they've already downloaded, and download new ones. They will also be able to sort and filter the mods.
+
+The fifth page will show the Factorio server list, and which mods are required for the servers. They will be given an option to create a profile with the mods listed.
+
+The sixth page will be a configuration page, giving the user the ability to change any configuration saved by the application.
+
+The last page will just be a simple about page.
+
 ## Directory Structure
 - app.js
 - package.json
 - README.md
 - view/
-  - js/
-  - css/
-  - fonts/
-  - img/
-  - page_about.html
-  - page_config.html
-  - page_installedMods.html
-  - page_onlineMods.html
-  - page_profiles.html
-  - page_saves.html
-  - page_servers.html
+    - js/
+    - css/
+    - fonts/
+    - img/
+    - page_about.html
+    - page_config.html
+    - page_installedMods.html
+    - page_onlineMods.html
+    - page_profiles.html
+    - page_saves.html
+    - page_servers.html
 - lib/
-  - AppManager.js
-  - ProfileManager.js
-  - ModManager.js
-  - Logger.js
-  - helpers.js
+    - AppManager.js
+    - ProfileManager.js
+    - ModManager.js
+    - Logger.js
+    - helpers.js
 - data/
-  - lmm_config.json
-  - lmm_profiles.json
-  - lmm_log.txt
+    - mods/
+        - mod/
+            - 'mod version or tag'/
+                - Mod zip file
+            - 'another version or tag'/
+                - Mod zip file
+    - config/
+        - 'Factorio config file'
+        - 'Different Factorio config file'
+    - lmm_config.json
+    - lmm_profiles.json
+    - lmm_log.txt
 - tests/
 
 ## Configuration Data
