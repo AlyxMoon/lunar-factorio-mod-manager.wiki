@@ -124,6 +124,28 @@ Responsible for managing the mod profiles.
 `activeProfile` Single object that is the active profile  
 
 ##### Methods:
+`loadProfiles(profilesPath)`
+- `profilesPath` Path to the application's profiles.json file
+
+Loads the file given by `profilesPath`.
+If it isn't able to find the file, it will instead create a default profile.
+
+Returns an array containing the profiles data, or null on error.
+
+`saveProfiles(profilesPath)`
+- `profilesPath` Path to the application's profiles.json file
+
+Saves the `profiles` variables saved in the manager to the given file.
+
+Returns true or false based on success.
+
+`updateFactorioModList(modlistPath)`
+- `modlistPath` Path to Factorio's modlist.json file
+
+Saves the active profile info to Factorio's modlist.json file in the appropriate manner.
+
+Returns true or false based on success.
+
 `createProfile([name])`
 - `name` Name to set for the active profile
 
