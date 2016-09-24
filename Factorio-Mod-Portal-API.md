@@ -1,5 +1,7 @@
 Going to dump information I find about using the mod portal for Factorio. I'll probably need this for future reference.
 
+***Querying Entire Mod List***
+
 **API Endpoint:**
 https://mods.factorio.com/api/mods
 
@@ -83,3 +85,8 @@ results: [
 ]
 }
 ```
+
+***Querying Single Mod***
+
+**API Call:**
+https://mods.factorio.com/api/mods/${mod_name}
