@@ -19,5 +19,12 @@ Milestone 1 (Getting the App working again)
 - display currently active profile
   - toggle whether mod is enabled or disabled
 - show list of mods currently in mod directory
+  - view metadata available for mod
   - show if a mod has update available
   - click a button, update mod
+  - check missing mod dependencies
+  - download missing mod dependencies
+- view online mod portal
+  - browse / sort / filter mods
+  - view available versions for download for a specific mod
+  - download mod
