@@ -89,4 +89,6 @@ results: [
 ***Querying Single Mod***
 
 **API Call:**
-https://mods.factorio.com/api/mods/${mod_name}
+`https://mods.factorio.com/api/mods/${mod_name}` or `https://mods.factorio.com/api/mods/${mod_name}/full`
+
+The full route seems to be required for getting the changelog or viewing dependencies of a version.
